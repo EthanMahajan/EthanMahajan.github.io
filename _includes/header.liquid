@@ -1,10 +1,12 @@
 <header class="site-header">
   <nav id="navbar" class="navbar navbar-light fixed-top" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand" href="{{ '/' | relative_url }}">
-        {{- site.first_name }}
-        {{ site.last_name -}}
-      </a>
+    <div class="container{% if page.permalink == '/' %} justify-content-end{% endif %}">
+      {% unless page.permalink == '/' %}
+        <a class="navbar-brand" href="{{ '/' | relative_url }}">
+          {{- site.first_name }}
+          {{ site.last_name -}}
+        </a>
+      {% endunless %}
       <button class="navbar-toggler" type="button" data-menu-toggle aria-controls="navbarNav" aria-expanded="false" hidden>Menu</button>
       <div id="navbarNav">
         <ul class="navbar-nav">

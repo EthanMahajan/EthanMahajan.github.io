@@ -729,7 +729,7 @@ p {
   gap: 2rem;
   align-items: start;
   padding-block: 2rem;
-  margin-block: 1rem var(--space-section);
+  margin-block: 1rem 3rem;
   border-block: 1px solid var(--global-divider-color);
 }
 .featured-project h2 {
@@ -741,6 +741,9 @@ p {
 .featured-note {
   margin: 1rem 0 0;
   font-size: 0.9rem;
+}
+.home #more-work {
+  margin-bottom: 1rem;
 }
 .evidence-grid {
   display: grid;
@@ -921,6 +924,7 @@ p {
   }
   .featured-project {
     padding-block: 1.5rem;
+    margin-bottom: 2rem;
   }
   .navbar .container {
     flex-wrap: wrap;
@@ -1086,8 +1090,7 @@ p {
   height: auto;
 }
 
-// Center prose as a reading column while leaving media and structured layouts wider.
-.post:not(.home) > .post-header,
+// Constrain article prose while keeping page headers at the site gutter.
 .post:not(.home) article > p,
 .post:not(.home) article > h2,
 .post:not(.home) article > h3,
@@ -1101,6 +1104,9 @@ p {
 .collision-signal-flow {
   max-width: 48rem;
   margin-inline: auto;
+}
+.post.project-page article > :is(p, h2, h3, h4, ul, ol, blockquote, pre, .takeaway) {
+  margin-inline: 0;
 }
 .post:not(.home) article > .notebook-list {
   max-width: 48rem;
@@ -1142,9 +1148,6 @@ p {
   font-size: 0.9rem;
 }
 
-.post:has(.project-index) > .post-header {
-  max-width: none;
-}
 .projects.project-index .card .card-body .card-text {
   color: var(--global-text-color-light);
 }
